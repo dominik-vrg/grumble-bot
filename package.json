@@ -1,0 +1,25 @@
+{
+  "name": "grumble-bot",
+  "version": "1.0.0",
+  "description": "A bot for Slack.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dominik-vrg/grumble-bot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dominik-vrg/grumble-bot/issues"
+  },
+  "homepage": "https://github.com/dominik-vrg/grumble-bot#readme",
+  "dependencies": {
+    "@slack/bolt": "^4.7.3",
+    "dotenv": "^17.4.2"
+  }
+}
