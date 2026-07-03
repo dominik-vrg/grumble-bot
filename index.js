@@ -79,15 +79,58 @@ function pick(list) {
     return list[Math.floor(Math.random() * list.length)];
 }
 
-function resolveTarget(commandText, fallbackUserId) {
-    const text = (commandText || "").trim();
-    if (text.startsWith("@")) {
-        return text;
-    } 
-    return `<@{fallbackUserId}>`;
+let userCache = null;
+let userCacheExpiresAt = 0;
+
+async function getWorkspaceUsers(client) {
+    const now = Date.now();
+    if (userCache && now < userCacheExpiresAt) {
+        return userCache;
+    }
+    const members = [];
+    let cursor;
+    do {
+        const res = await client.users.list({ cursor, limit: 200 });
+        members.push(...res.members);
+        cursor = res.response_metadata && res.response_metadata.next_cursor;
+    } while (cursor);
+
+    userCache = members.filter((m) => !m.deleted && !m.is_bot);
+    userCacheExpiresAt = now + 5 * 60 * 1000;
+    return userCache;
 }
 
-app.command("/grumble-roast", async ({ ack, respond, command}) => {
+async function resolveTarget(client, commandText, fallbackUserId) {
+    const text = (commandText || "").trim();
+    
+    const mentionMatch = text.match(/^<@([A-Z0-9]+)(\|[^>]+)?>$/i);
+    if (mentionMatch) {
+        return { mention: `<@${mentionMatch[1]}>`, found: true };
+    }
+
+    if (text.length > 0) {
+        const query = text.replace(/^@/, "").toLowerCase();
+        const users = await getWorkspaceUsers(client);
+        const match = users.find((u) => {
+            const displayName = (u.profile.display_name || "").toLowerCase();
+            const realName = (u.profile.real_name || "").toLowerCase();
+            return (
+                u.name.toLowerCase() === query ||
+                displayName === query ||
+                realName === query
+            );
+        });
+        if (match) {
+            return { mention: `<@${match.id}>`, found: true };
+        }
+
+        return{ mention: null, found: false, query: text };
+    }
+
+    return { mention: `<@${fallbackUserId}>`, found: true };
+}
+
+app.command("/grumble-roast", async ({ ack, respond, command }) => {
     await ack();
     const target = resolveTarget(command.text, command.user_id);
     const line = pick(Roasts).replace("{target}", target).replace("{target}", target);
