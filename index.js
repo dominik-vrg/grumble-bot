@@ -79,12 +79,12 @@ function pick(list) {
     return list[Math.floor(Math.random() * list.length)];
 }
 
-app.command("/grumble-roast", async ({ ack, respond, command, client }) => {
+app.command("/grumble-roast", async ({ ack, respond }) => {
     await ack();
     await respond(`${pick(Grumbles)}\n🔥 ${line}`);
 });
 
-app.command("/grumble-excuse", async ({ ack, respond, command }) => {
+app.command("/grumble-excuse", async ({ ack, respond }) => {
     await ack();
     const num = Math.floor(1000 + Math.random() * 9000);
     await respond(`${pick(Grumbles)}\n📋 Excuse #${num}: ${pick(Excuses)}`);
@@ -95,7 +95,7 @@ app.command("/grumble-fortune", async ({ ack, respond }) => {
     await respond(`🥠 ${pick(Fortunes)}`);
 });
 
-app.command("/grumble-hype", async ({ ack, respond, command, client }) => {
+app.command("/grumble-hype", async ({ ack, respond }) => {
     await ack();
     await respond(`🎉📣 ${line} 📣🎉`);
 });
