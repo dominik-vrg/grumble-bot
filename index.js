@@ -9,18 +9,18 @@ const app = new App ({
 });
 
 const Roasts = [
-    "{target} writes code so clean it's suspicious. Nobody's code is that clean. What are you hiding?",
-    "{target} still has 47 browser tabs open from 2024. One of them is probably load-bearing.",
-    "{target}'s commit messages read like a diary entry. 'fixed stuff. feeling better now.'",
-    "I've seen {target} 'quickly check Slack' turn into a 45-minute philosophical debate about emoji reactions.",
-    "{target} once put a meeting in the calendar to discuss scheduling another meeting.",
-    "{target}'s desktop background is a screenshot of their old desktop, which was also a screenshot.",
-    "{target} says 'I'll just push a small fix' the way other people say 'famous last words.'",
-    "{target} has a 'quick call' that has never once been quick.",
-    "{target}'s to-do list has an item from three sprints ago that just says 'that thing.'",
-    "{target} treats Ctrl+S like a cardio workout — once every couple hours, out of breath.",
-    "{target} definitely has more browser bookmarks than actual friends. Both numbers are concerning.",
-    "{target}'s code reviews consist entirely of the word 'nit:' followed by something that is not a nit.",
+    "You write code so clean it's suspicious. Nobody's code is that clean. What are you hiding?",
+    "You still have 47 browser tabs open from 2024. One of them is probably load-bearing.",
+    "Your commit messages read like a diary entry. 'fixed stuff. feeling better now.'",
+    "I've seen you 'quickly check Slack' turn into a 45-minute philosophical debate about emoji reactions.",
+    "You once put a meeting in the calendar to discuss scheduling another meeting.",
+    "Your desktop background is a screenshot of your old desktop, which was also a screenshot.",
+    "You say 'I'll just push a small fix' the way other people say 'famous last words.'",
+    "You have a 'quick call' that has never once been quick.",
+    "Your to-do list has an item from three sprints ago that just says 'that thing.'",
+    "You treat Ctrl+S like a cardio workout — once every couple hours, out of breath.",
+    "You definitely have more browser bookmarks than actual friends. Both numbers are concerning.",
+    "Your code reviews consist entirely of the word 'nit:' followed by something that is not a nit.",
 ];
 
 const Excuses = [
@@ -55,16 +55,16 @@ const Fortunes = [
 ];
 
 const Hype = [
-    "{target} is out here shipping code while the rest of us are still finding the repo.",
-    "{target} just walked into the sprint like they personally invented agile.",
-    "Legends will speak of the day {target} closed FOUR tickets before lunch.",
-    "{target} debugged that thing in one pass. ONE. PASS.",
-    "Somewhere, a server is running smoother because {target} exists.",
-    "{target} said 'let me just check something real quick' and actually meant it.",
-    "{target}'s pull requests come with zero merge conflicts. Sorcery. Pure sorcery.",
-    "Give {target} a round of applause — or at minimum, three clapping emoji.",
-    "{target} turned a 'quick fix' into an ACTUAL quick fix. Unheard of.",
-    "{target} is basically the human equivalent of a green CI pipeline.",
+    "You are out here shipping code while the rest of us are still finding the repo.",
+    "You just walked into the sprint like you personally invented agile.",
+    "Legends will speak of the day you closed FOUR tickets before lunch.",
+    "You debugged that thing in one pass. ONE. PASS.",
+    "Somewhere, a server is running smoother because you exist.",
+    "You said 'let me just check something real quick' and actually meant it.",
+    "Your pull requests come with zero merge conflicts. Sorcery. Pure sorcery.",
+    "Give yourself a round of applause — or at minimum, three clapping emoji.",
+    "You turned a 'quick fix' into an ACTUAL quick fix. Unheard of.",
+    "You are basically the human equivalent of a green CI pipeline.",
 ];
 
 const Grumbles = [
