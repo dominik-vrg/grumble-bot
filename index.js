@@ -81,7 +81,7 @@ function pick(list) {
 
 app.command("/grumble-roast", async ({ ack, respond }) => {
     await ack();
-    await respond(`${pick(Grumbles)}\n🔥 ${line}`);
+    await respond(`${pick(Grumbles)}\n🔥 ${pick(Roasts)}`);
 });
 
 app.command("/grumble-excuse", async ({ ack, respond }) => {
@@ -97,7 +97,7 @@ app.command("/grumble-fortune", async ({ ack, respond }) => {
 
 app.command("/grumble-hype", async ({ ack, respond }) => {
     await ack();
-    await respond(`🎉📣 ${line} 📣🎉`);
+    await respond(`🎉📣 ${pick(Hype)} 📣🎉`);
 });
 
 (async () => {
