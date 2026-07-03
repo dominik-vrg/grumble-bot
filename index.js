@@ -132,8 +132,12 @@ async function resolveTarget(client, commandText, fallbackUserId) {
 
 app.command("/grumble-roast", async ({ ack, respond, command }) => {
     await ack();
-    const target = resolveTarget(command.text, command.user_id);
-    const line = pick(Roasts).replace("{target}", target).replace("{target}", target);
+    const resolved = await resolveTarget(client, command.text, command.user_id);
+    if (!resolved.found) {
+        await respond(`Couldn't find anyone named "${resolved.query}" in this workspace. Try just their first name.`);
+        return;
+    }
+    const line = pick(Roasts).replaceAll("{target}", resolved.mention);
     await respond(`${pick(Grumbles)}\n🔥 ${line}`);
 });
 
@@ -150,7 +154,11 @@ app.command("/grumble-fortune", async ({ ack, respond }) => {
 
 app.command("/grumble-hype", async ({ ack, respond, command }) => {
     await ack();
-    const target = resolveTarget(command.text, command.user_id);
+    const resolved = await resolveTarget(client, command.text, command.user_id);
+    if (!resolved.found) {
+        await respond(`Couldn't find anyone named "${resolved.query}" in this workspace. Try just their first name.`);
+        return;
+    }
     const line = pick(Hype).replace("{target}", target).replace("{target}", target);
     await respond(`🎉📣 ${line} 📣🎉`);
 });
